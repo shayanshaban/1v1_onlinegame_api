@@ -12,25 +12,22 @@ class AuthController extends Controller
     /**
      * User login
      */
-    public function login(Request $request)
+   public function login(Request $request)
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
-        if (!Auth::attempt($credentials)) {
+        if (!$token = Auth::guard('api')->attempt($credentials)) {
             return response()->json([
                 'message' => 'شما وارد نشدید',
             ], 401);
         }
 
-        $user = Auth::user();
-        $token = $user->createToken('auth-token')->plainTextToken;
-
         return response()->json([
             'message' => 'ورود موفق',
-            'user' => $user,
+            'user' => Auth::guard('api')->user(),
             'token' => $token,
         ]);
     }
@@ -38,41 +35,45 @@ class AuthController extends Controller
     /**
      * User register
      */
+    
     public function register(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users'],
             'password' => ['required', 'string', 'min:8'],
         ]);
 
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => bcrypt($request->password),
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => bcrypt($validated['password']),
         ]);
 
         // Create profile for the user
         $user->profile()->create([
-            'username' => $request->name,
+            'username' => $user->name,
         ]);
 
-        $token = $user->createToken('auth-token')->plainTextToken;
+        // Generate JWT token
+        $token = Auth::guard('api')->login($user);
 
         return response()->json([
             'message' => 'ایجاد کاربر موفق',
             'user' => $user,
             'profile' => $user->profile,
             'token' => $token,
+            'token_type' => 'bearer',
         ], 201);
     }
+
 
     /**
      * Logout user
      */
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        Auth::guard('api')->logout();
 
         return response()->json([
             'message' => 'خروج موفق',
