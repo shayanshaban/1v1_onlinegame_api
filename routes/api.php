@@ -34,5 +34,9 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/start', [GameController::class, 'startNewTicTacToe']);
             Route::post('/make-move', [GameController::class, 'ticTacToeMakeMove']);
         });
+        Route::prefix('rock-paper-scissors')->group(function () {
+            Route::post('/start', [GameController::class, 'startNewRockPaperScissors']);
+            Route::post('/make-move', [GameController::class, 'rockPaperScissorsMakeMove']);
+        });
     });
 });
