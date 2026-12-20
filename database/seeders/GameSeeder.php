@@ -17,6 +17,7 @@ class GameSeeder extends Seeder
                 'image' => 'games/tic_tac_toe.png',
                 'player_count' => 2,
                 'is_active' => true,
+                'href' => 'tic_tac_toe',
                 'game_config_template' => [
                     'board' => [
                         [null, null, null],
@@ -35,6 +36,7 @@ class GameSeeder extends Seeder
                 'image' => 'games/connect_four.png',
                 'player_count' => 2,
                 'is_active' => true,
+                'href' => 'connect_four',
                 'game_config_template' => [
                     'board' => array_fill(
                         0,
@@ -53,6 +55,7 @@ class GameSeeder extends Seeder
                 'image' => 'games/rock_paper_scissors.png',
                 'player_count' => 2,
                 'is_active' => true,
+                'href' => 'rock_paper_scissors',
                 'game_config_template' => [
                     'round' => 1,
                     'choices' => [

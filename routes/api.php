@@ -28,4 +28,11 @@ Route::prefix('games')->group(function () {
 Route::middleware('auth:api')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/me', [AuthController::class, 'me']);
+
+    Route::prefix('games')->group(function () {
+        Route::prefix('tic-tac-toe')->group(function () {
+            Route::post('/start', [GameController::class, 'startNewTicTacToe']);
+            Route::post('/make-move', [GameController::class, 'ticTacToeMakeMove']);
+        });
+    });
 });

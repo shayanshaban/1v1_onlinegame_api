@@ -19,7 +19,8 @@ return new class extends Migration
             $table->integer('player_count')->default(2);
             $table->string('name');
             $table->string('description')->nullable();
-            $table->string('image')->nullable();
+            $table->string('image')->nullable();               
+            $table->string('href')->nullable();               
             $table->timestamps();
         });
     }
