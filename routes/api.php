@@ -24,6 +24,9 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 Route::prefix('games')->group(function () {
     Route::get('/list', [GameController::class, 'getAll']);
 });
+
+Route::get('/leader-board', [GameController::class, 'getLeaderBoard']);
+
 // Protected routes
 Route::middleware('auth:api')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);

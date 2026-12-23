@@ -464,4 +464,14 @@ class GameController extends Controller
         ]);
     }
 
+    public function getLeaderBoard(Request $request)
+    {
+        $leaderboard = DB::table('leaderboard_view')
+            ->orderByDesc('total_wins')
+            ->orderBy('username')
+            ->get();
+
+        return response()->json($leaderboard);
+    }
+
 }
